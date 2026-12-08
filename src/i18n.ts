@@ -216,7 +216,7 @@ const zh: Record<MessageKey, string> = {
   tabBoard: '键盘',
   tabColors: '颜色',
   tabCss: 'CSS',
-  tabRaw: '原始数据',
+  tabRaw: '元数据',
   selectHint: '在键盘上点选一个键。拖动可以移动，在空白处拖出方框可以多选。',
   selectionHint: '已选 {count} 个键，修改会应用到全部选中的键。',
   frontLegends: '正面图例',

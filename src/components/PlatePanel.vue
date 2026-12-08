@@ -130,7 +130,7 @@ async function generate() {
 
 <template>
   <form class="flex h-full min-h-0 flex-col" @submit.prevent="generate">
-    <div class="min-h-0 flex-1 py-1 space-y-3 overflow-auto">
+    <div class="min-h-0 flex-1 pb-1 space-y-3 overflow-auto">
       <!-- <p class="text-xs opacity-70">{{ t('plateIntro') }}</p> -->
 
       <div class="grid grid-cols-2 gap-2">

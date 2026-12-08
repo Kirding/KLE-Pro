@@ -310,7 +310,7 @@ function printSummary() {
     </div>
 
     <div
-      class="min-h-0 flex-1 p-1"
+      class="min-h-0 flex-1 p-1 pt-2"
       :class="
         tab === 'plate' ? 'flex flex-col overflow-hidden' : 'overflow-auto'
       "
@@ -629,7 +629,11 @@ function printSummary() {
         </template>
       </form>
 
-      <form v-else-if="tab === 'board'" class="space-y-3" @submit.prevent>
+      <form
+        v-else-if="tab === 'board'"
+        class="grid grid-cols-2 gap-2"
+        @submit.prevent
+      >
         <label class="flex flex-col gap-1 text-xs">
           <span :title="t('hintName')">{{ t("name") }}</span>
           <input
@@ -665,18 +669,18 @@ function printSummary() {
             @blur="store.endGesture()"
           />
         </label>
-        <label class="flex flex-col gap-1 text-xs">
+        <label class="col-span-2 flex flex-col gap-1 text-xs">
           <span :title="t('hintNotes')">{{ t("notes") }}</span>
           <textarea
             v-show="!previewNotes"
-            class="textarea textarea-sm min-h-32"
+            class="textarea textarea-sm h-16! min-h-16!"
             :value="keyboard.meta.notes"
             @input="meta('notes', $event)"
             @blur="store.endGesture()"
           />
           <div
             v-show="previewNotes"
-            class="min-h-32 rounded-lg border border-base-300 p-2 text-sm"
+            class="h-16 min-h-16 overflow-auto rounded-lg border border-base-300 p-2 text-sm"
             v-html="notesHtml"
           />
           <button
@@ -772,26 +776,28 @@ function printSummary() {
             </option>
           </select>
         </label>
-        <button type="button" class="btn btn-xs" @click="makePalette">
-          {{ t("paletteFromKeys") }}
-        </button>
-        <div class="join">
-          <button
-            type="button"
-            class="btn btn-xs join-item"
-            :class="{ 'btn-active': paint === 'cap' }"
-            @click="paint = 'cap'"
-          >
-            {{ t("keycap") }}
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" class="btn btn-xs" @click="makePalette">
+            {{ t("paletteFromKeys") }}
           </button>
-          <button
-            type="button"
-            class="btn btn-xs join-item"
-            :class="{ 'btn-active': paint === 'legend' }"
-            @click="paint = 'legend'"
-          >
-            {{ t("legend") }}
-          </button>
+          <div class="join">
+            <button
+              type="button"
+              class="btn btn-xs join-item"
+              :class="{ 'btn-active': paint === 'cap' }"
+              @click="paint = 'cap'"
+            >
+              {{ t("keycap") }}
+            </button>
+            <button
+              type="button"
+              class="btn btn-xs join-item"
+              :class="{ 'btn-active': paint === 'legend' }"
+              @click="paint = 'legend'"
+            >
+              {{ t("legend") }}
+            </button>
+          </div>
         </div>
         <div class="flex flex-wrap gap-1">
           <button
@@ -809,7 +815,7 @@ function printSummary() {
       <div
         v-else-if="tab === 'summary'"
         id="summary-print"
-        class="space-y-2 text-sm"
+        class="space-y-2 text-xs"
       >
         <div class="flex justify-between">
           <span>{{ t("summaryTotal") }}</span

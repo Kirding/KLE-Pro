@@ -133,9 +133,9 @@ async function onFile(event: Event) {
             </li>
           </ul>
         </div>
-        <button type="button" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" :data-tip="t('copyLink')" :aria-label="t('copyLink')" @click="store.copyLink()">
-          <i class="fa fa-link text-base" aria-hidden="true" />
-        </button>
+        <a class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="GitHub" aria-label="GitHub" href="https://github.com/Kirding/KLE-Pro" target="_blank" rel="noopener">
+          <i class="fa fa-github text-base" aria-hidden="true" />
+        </a>
         <button type="button" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" :data-tip="t('help')" :aria-label="t('help')" @click="helpOpen = true">
           <i class="fa fa-question-circle text-base" aria-hidden="true" />
         </button>
