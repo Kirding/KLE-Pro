@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default;
+}
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  --color-primary: #000000;
+  --color-primary-content: #ffffff;
+}
+@import "./keycaps.css";
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+.dropdown:focus-within > .tooltip::before,
+.dropdown:focus-within > .tooltip::after {
+  opacity: 0;
+}
+
+.panel-tabs {
+  flex-wrap: nowrap;
+  width: 100%;
+  /* padding-top: 0.5rem; */
+}
+
+.config-panel::before {
+  content: "";
+  position: absolute;
+  z-index: 25;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  transform: translateX(-100%);
+  pointer-events: none;
+  background: linear-gradient(to left, rgb(0 0 0 / 0.1), transparent);
+}
+
+.panel-tabs > .tab {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 0.15rem;
+  font-size: 12px;
+}
+
+.panel-edge-toggle {
+  position: absolute;
+  top: 50%;
+  z-index: 30;
+  display: flex;
+  height: 4rem;
+  width: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-base-300);
+  border-right-width: 0;
+  border-radius: 0.25rem 0 0 0.25rem;
+  background: var(--color-base-100);
+  color: color-mix(in oklab, var(--color-base-content) 50%, transparent);
+  font-size: 12px;
+}
+
+.panel-edge-toggle:hover {
+  color: var(--color-base-content);
+}
+
+.panel-edge-toggle.is-open {
+  left: 0;
+  transform: translate(-100%, -50%);
+}
+
+.panel-edge-toggle.is-closed {
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.btn-icon {
+  --btn-border: color-mix(in oklab, var(--color-base-content) 40%, transparent);
+}
+
+.btn-flat {
+  --btn-shadow: 0 0 #0000;
+  --btn-inset: 0 0 #0000;
+}
+
+.inspector :where(.input, .select, .textarea) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media print {
+  html.print-summary body * {
+    visibility: hidden;
+  }
+  html.print-summary #summary-print,
+  html.print-summary #summary-print * {
+    visibility: visible;
+  }
+  html.print-summary #summary-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+}

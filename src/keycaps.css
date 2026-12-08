@@ -1,0 +1,165 @@
+.plate {
+  position: relative;
+  box-sizing: content-box;
+  border: 1px solid #d4d4d8;
+  min-width: 56px;
+  min-height: 56px;
+  user-select: none;
+}
+
+.plate .key,
+.plate .key div {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.plate .key {
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.plate .keyborder,
+.plate .keytop,
+.plate .keyseam,
+.plate .keylabels,
+.plate .keylabel {
+  pointer-events: auto;
+}
+
+.plate .keylabels {
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+.plate .keylabel {
+  display: table;
+  left: 0;
+  top: 0;
+}
+
+.plate .keylabel > div {
+  display: table-cell;
+  position: static;
+}
+
+.plate .keylabel0 > div,
+.plate .keylabel1 > div,
+.plate .keylabel2 > div { vertical-align: top; }
+.plate .keylabel3 > div,
+.plate .keylabel4 > div,
+.plate .keylabel5 > div { vertical-align: middle; }
+.plate .keylabel6 > div,
+.plate .keylabel7 > div,
+.plate .keylabel8 > div { vertical-align: bottom; }
+.plate .keylabel0 > div,
+.plate .keylabel3 > div,
+.plate .keylabel6 > div,
+.plate .keylabel9 > div { text-align: left; }
+.plate .keylabel1 > div,
+.plate .keylabel4 > div,
+.plate .keylabel7 > div,
+.plate .keylabel10 > div { text-align: center; }
+.plate .keylabel2 > div,
+.plate .keylabel5 > div,
+.plate .keylabel8 > div,
+.plate .keylabel11 > div { text-align: right; }
+
+.plate .keylabel9,
+.plate .keylabel10,
+.plate .keylabel11 {
+  top: 100%;
+  margin-top: -1px;
+  max-height: 1em;
+  overflow: hidden;
+  font-size: 10px !important;
+  white-space: nowrap;
+}
+
+.plate .keylabel.textsize1 { font-size: 8px; line-height: 1em; }
+.plate .keylabel.textsize2 { font-size: 10px; line-height: 1em; }
+.plate .keylabel.textsize3 { font-size: 12px; line-height: 1em; }
+.plate .keylabel.textsize4 { font-size: 14px; line-height: 1em; }
+.plate .keylabel.textsize5 { font-size: 16px; line-height: 1em; }
+.plate .keylabel.textsize6 { font-size: 18px; line-height: 1em; }
+.plate .keylabel.textsize7 { font-size: 20px; line-height: 1em; }
+.plate .keylabel.textsize8 { font-size: 22px; line-height: 1em; }
+.plate .keylabel.textsize9 { font-size: 24px; line-height: 1em; }
+
+.plate .key:hover .keyborder { border-color: #15803d; }
+.plate .key.selected .keyborder { border-color: #dc2626; }
+.plate .key.ghosted { opacity: 0.5; }
+.plate .key.decal .keyborder { border-style: none; background: transparent; }
+.plate .key.selected.decal .keyborder,
+.plate .key:hover.decal .keyborder { border-style: dashed; border-width: 1px; }
+
+.plate .key.SA .keylabels,
+.plate .key.DSA .keylabels { font-family: Palatino, "Palatino Linotype", serif; letter-spacing: 0.04em; }
+.plate .key.DCS .keytop,
+.plate .key.OEM .keytop {
+  background-image: linear-gradient(to right, #0000 0%, #0000001a 40%, #0000001a 60%, #0000 100%);
+  background-repeat: no-repeat;
+}
+.plate .key.DSA .keytop,
+.plate .key.SA .keytop {
+  background-image: radial-gradient(ellipse at center, #0000001a 0%, #0000001a 10%, #0000 100%);
+  background-repeat: no-repeat;
+}
+.plate .key.SPACE .keytop {
+  background-image: linear-gradient(to bottom, #0000001a 0%, #0000 20%, #0000 40%, #0000001a 100%);
+}
+.plate .key.HOMING .keylabels {
+  background-image: url("./assets/nub.png");
+  background-repeat: no-repeat;
+  background-position: center 90%;
+}
+.plate .key.DSA.HOMING .keylabels,
+.plate .key.SA.HOMING .keylabels { background-image: none; }
+.plate .key.FLAT .keytop { display: none; }
+.plate .key.CHICKLET .keylabel9,
+.plate .key.CHICKLET .keylabel10,
+.plate .key.CHICKLET .keylabel11,
+.plate .key.FLAT .keylabel9,
+.plate .key.FLAT .keylabel10,
+.plate .key.FLAT .keylabel11 { display: none; }
+
+.marquee {
+  position: absolute;
+  z-index: 5;
+  border: 1px dashed #dc2626;
+  background: rgb(220 38 38 / 8%);
+  pointer-events: none;
+}
+
+.crosshair {
+  position: absolute;
+  z-index: 4;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  margin-top: -6px;
+  border: 1px solid #111;
+  border-radius: 999px;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px #fff;
+}
+
+.crosshair::before,
+.crosshair::after {
+  content: "";
+  position: absolute;
+  background: #111;
+}
+
+.crosshair::before {
+  left: 5px;
+  top: -4px;
+  width: 1px;
+  height: 18px;
+}
+
+.crosshair::after {
+  top: 5px;
+  left: -4px;
+  height: 1px;
+  width: 18px;
+}
